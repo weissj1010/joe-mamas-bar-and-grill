@@ -47,8 +47,18 @@
   <section class="hero">
     <div class="hero-carousel">
 
-      <!-- SLIDE 0: Holiday Closures -->
+      <!-- SLIDE 0: December Gift Card Giveaway -->
       <div class="hero-slide active">
+        <a href="#" class="hero-slide-image-link">
+          <picture>
+            <source media="(max-width: 768px)" srcset="assets/images/gift-card-giveaway-dec-mobile.png">
+            <img src="assets/images/gift-card-giveaway-dec.png" alt="Gift Card Giveaway every Tuesday in December - Buy $100 in cash, get a $20 bonus card free. Dec 1, 8, 15, 22, 29" class="hero-slide-img">
+          </picture>
+        </a>
+      </div>
+
+      <!-- SLIDE 1: Holiday Closures -->
+      <div class="hero-slide">
         <a href="#" class="hero-slide-image-link">
           <picture>
             <source media="(max-width: 768px)" srcset="assets/images/holiday-closures-mobile.png">
@@ -57,7 +67,7 @@
         </a>
       </div>
 
-      <!-- SLIDE 1: GoFundMe - Help One of Our Own -->
+      <!-- SLIDE 2: GoFundMe - Help One of Our Own -->
       <div class="hero-slide">
         <div class="hero-content gofundme-slide">
           <h2 class="hero-specials-title">Help One of Our Own</h2>
@@ -69,7 +79,7 @@
         </div>
       </div>
 
-      <!-- SLIDE 2: Daily Specials -->
+      <!-- SLIDE 3: Daily Specials -->
       <div class="hero-slide">
         <div class="hero-content">
           <div class="specials-layout" id="specials-layout">
@@ -105,7 +115,7 @@
         </div>
       </div>
 
-      <!-- SLIDE 3: What We're All About -->
+      <!-- SLIDE 4: What We're All About -->
       <div class="hero-slide">
         <div class="hero-content">
           <h2 class="hero-specials-title">What We're All About</h2>
@@ -173,6 +183,7 @@
       <span class="hero-dot" data-slide="1"></span>
       <span class="hero-dot" data-slide="2"></span>
       <span class="hero-dot" data-slide="3"></span>
+      <span class="hero-dot" data-slide="4"></span>
     </div>
   </section>
 
@@ -351,6 +362,7 @@
       setTimeout(() => { goTo(1, 'left'); }, 8000);
       setTimeout(() => { goTo(2, 'left'); }, 18000);
       setTimeout(() => { goTo(3, 'left'); }, 30000);
+      setTimeout(() => { goTo(4, 'left'); }, 42000);
 
       // Touch swipe
       let startX = 0;
