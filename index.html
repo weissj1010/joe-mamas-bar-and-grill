@@ -10,6 +10,79 @@
 </head>
 <body>
 
+  <!-- INTRO VIDEO (plays before the site; skip appears after 3 seconds) -->
+  <div id="jm-intro" hidden>
+    <div class="jm-intro-bg"></div>
+    <video class="jm-intro-video" playsinline muted preload="auto"></video>
+    <button type="button" class="jm-intro-sound" aria-label="Turn sound on">Tap for sound</button>
+    <button type="button" class="jm-intro-skip" disabled>Skip in 3</button>
+  </div>
+  <style>
+    #jm-intro{position:fixed;inset:0;z-index:5000;background:#0b1626;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .5s ease}
+    #jm-intro[hidden]{display:none}
+    #jm-intro.jm-out{opacity:0;pointer-events:none}
+    .jm-intro-bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(30px) brightness(.45);transform:scale(1.1)}
+    .jm-intro-video{position:relative;height:100%;max-width:100%;aspect-ratio:9/16;object-fit:contain;background:#000;box-shadow:0 0 60px rgba(0,0,0,.6)}
+    .jm-intro-skip,.jm-intro-sound{position:absolute;z-index:2;border:1px solid rgba(255,255,255,.5);background:rgba(11,22,38,.7);color:#fff;font:600 15px/1 system-ui,-apple-system,Segoe UI,Arial,sans-serif;letter-spacing:.5px;padding:12px 18px;border-radius:999px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+    .jm-intro-skip{right:20px;bottom:calc(24px + env(safe-area-inset-bottom))}
+    .jm-intro-skip:disabled{cursor:default;opacity:.75}
+    .jm-intro-skip:not(:disabled){background:#d4a843;color:#0b1626;border-color:#d4a843}
+    .jm-intro-sound{left:20px;bottom:calc(24px + env(safe-area-inset-bottom))}
+    .jm-intro-sound.jm-on{display:none}
+  </style>
+  <script>
+  (function () {
+    // Each clip runs until the end of its date (viewer's local time). After New Year's Eve no intro plays.
+    var CLIPS = [
+      { src: 'assets/videos/intro-christmas-party.mp4', poster: 'assets/videos/intro-christmas-party.jpg', until: new Date(2026, 11, 23) },
+      { src: 'assets/videos/intro-new-years-eve.mp4', poster: 'assets/videos/intro-new-years-eve.jpg', until: new Date(2027, 0, 1) }
+    ];
+    var now = new Date();
+    var list = CLIPS.filter(function (c) { return now < c.until; });
+    var seen = false;
+    try { seen = sessionStorage.getItem('jmIntroSeen') === '1'; } catch (e) {}
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var box = document.getElementById('jm-intro');
+    if (!box || !list.length || seen || reduce) return;
+
+    var vid = box.querySelector('video'), bg = box.querySelector('.jm-intro-bg');
+    var skip = box.querySelector('.jm-intro-skip'), sound = box.querySelector('.jm-intro-sound');
+    var i = 0, done = false, left = 3;
+
+    function close() {
+      if (done) return; done = true;
+      try { sessionStorage.setItem('jmIntroSeen', '1'); } catch (e) {}
+      box.classList.add('jm-out');
+      document.documentElement.style.overflow = '';
+      setTimeout(function () { vid.pause(); vid.removeAttribute('src'); vid.load(); box.hidden = true; }, 550);
+    }
+    function play(n) {
+      i = n;
+      vid.src = list[i].src; vid.poster = list[i].poster;
+      bg.style.backgroundImage = 'url(' + list[i].poster + ')';
+      var p = vid.play();
+      if (p && p.catch) p.catch(function () { close(); });   // autoplay blocked: go straight to the site
+    }
+
+    box.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    play(0);
+
+    var t = setInterval(function () {
+      left -= 1;
+      if (left > 0) { skip.textContent = 'Skip in ' + left; }
+      else { clearInterval(t); skip.disabled = false; skip.textContent = 'Skip intro \u203A'; }
+    }, 1000);
+
+    vid.addEventListener('ended', function () { if (i + 1 < list.length) play(i + 1); else close(); });
+    vid.addEventListener('error', close);
+    setTimeout(function () { if (!done && vid.readyState < 2) close(); }, 6000);   // slow connection: don't hold the site
+    skip.addEventListener('click', function () { if (!skip.disabled) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !skip.disabled) close(); });
+    sound.addEventListener('click', function () { vid.muted = false; vid.volume = 1; sound.classList.add('jm-on'); });
+  })();
+  </script>
+
   <!-- HEADER -->
   <header>
     <div class="header-inner">
