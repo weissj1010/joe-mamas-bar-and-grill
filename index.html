@@ -121,8 +121,15 @@
   <section class="hero">
     <div class="hero-carousel">
 
+      <!-- SLIDE: Christmas Holiday Hours (auto-hides after Dec 25, 2026) -->
+      <div class="hero-slide active" data-until="2026-12-26T00:00:00-06:00">
+        <a href="events.html" class="hero-slide-image-link">
+          <img src="assets/images/events/holiday-hours-christmas.jpg" alt="Holiday Hours - Christmas Eve open 11 AM to 4 PM, full bar and kitchen. Christmas Day closed. Merry Christmas!" class="hero-slide-img hero-slide-img--tall">
+        </a>
+      </div>
+
       <!-- SLIDE 0: December Gift Card Giveaway -->
-      <div class="hero-slide active">
+      <div class="hero-slide">
         <a href="#" class="hero-slide-image-link">
           <picture>
             <source media="(max-width: 768px)" srcset="assets/images/gift-card-giveaway-dec-mobile.png">
@@ -247,7 +254,28 @@
       <span class="hero-dot" data-slide="1"></span>
       <span class="hero-dot" data-slide="2"></span>
       <span class="hero-dot" data-slide="3"></span>
+      <span class="hero-dot" data-slide="4"></span>
     </div>
+    <script>
+      // Remove time-limited hero slides once their date has passed
+      (function() {
+        var now = new Date();
+        document.querySelectorAll('.hero-slide[data-until]').forEach(function(sl) {
+          if (now >= new Date(sl.getAttribute('data-until'))) {
+            var wasActive = sl.classList.contains('active');
+            sl.remove();
+            var dots = document.querySelectorAll('.hero-dot');
+            if (dots.length) dots[dots.length - 1].remove();
+            if (wasActive) {
+              var first = document.querySelector('.hero-slide');
+              if (first) first.classList.add('active');
+              var d0 = document.querySelector('.hero-dot');
+              if (d0) d0.classList.add('active');
+            }
+          }
+        });
+      })();
+    </script>
   </section>
 
   <!-- PHOTO GALLERY -->
