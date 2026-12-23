@@ -1174,3 +1174,11 @@ footer {
   nav a { padding: 6px 7px; font-size: 0.8rem; }
   nav .order-btn { padding: 8px 12px; letter-spacing: 0.5px; }
 }
+
+/* Tall (portrait) hero graphics: fit the full graphic inside the banner */
+.hero-slide-img--tall {
+  max-height: calc(100dvh - 360px);
+  width: auto;
+  max-width: 100%;
+  height: auto;
+}
